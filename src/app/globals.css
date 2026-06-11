@@ -1,26 +1,111 @@
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
+@theme {
+  --color-cream: #F5F3EE;
+  --color-forest: #1F3A2E;
+  --color-forest-deep: #152A21;
+  --color-moss: #6F8F72;
+  --color-sage: #A7BFA3;
+  --color-sage-light: #EBF0E8;
+  --color-amber: #C9903A;
+  --color-amber-light: #F5E8D0;
+  --color-rust: #B75D4A;
+  --color-rust-light: #F2DDD9;
+  --color-charcoal: #1C1C1C;
+  --color-sand: #E3DDD4;
+  --color-ink-soft: #6A6A65;
+  --font-sans: var(--font-geist-sans), ui-sans-serif, system-ui, sans-serif;
 }
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
-}
+html { scroll-behavior: smooth; }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  background: var(--color-cream);
+  color: var(--color-charcoal);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+::selection { background: var(--color-sage); color: var(--color-forest-deep); }
+
+/* ─── Scrollbar ─────────────────────────────────────────── */
+::-webkit-scrollbar { width: 5px; height: 5px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { background: var(--color-sand); border-radius: 999px; }
+::-webkit-scrollbar-thumb:hover { background: var(--color-sage); }
+
+/* ─── UIverse: rotating conic gradient border (urgent cards) ─ */
+@property --border-angle {
+  syntax: "<angle>";
+  initial-value: 0deg;
+  inherits: false;
+}
+
+@keyframes spin-border {
+  to { --border-angle: 360deg; }
+}
+
+.urgent-border {
+  background:
+    linear-gradient(white, white) padding-box,
+    conic-gradient(
+      from var(--border-angle),
+      #B75D4A 0%,
+      #D8A24A 30%,
+      #6F8F72 60%,
+      #B75D4A 100%
+    ) border-box;
+  border: 1.5px solid transparent;
+  animation: spin-border 4s linear infinite;
+}
+
+/* ─── UIverse: shimmer for AI badge ────────────────────── */
+@keyframes shimmer-sweep {
+  from { background-position: 200% center; }
+  to   { background-position: -200% center; }
+}
+
+.shimmer-text {
+  background: linear-gradient(
+    90deg,
+    var(--color-moss) 0%,
+    var(--color-sage) 40%,
+    var(--color-forest) 60%,
+    var(--color-moss) 100%
+  );
+  background-size: 200% auto;
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  animation: shimmer-sweep 2.4s linear infinite;
+}
+
+/* ─── UIverse: glow pulse for live/urgent status dots ──── */
+@keyframes glow-pulse {
+  0%, 100% { box-shadow: 0 0 0 0 rgba(183, 93, 74, 0.5); }
+  50%       { box-shadow: 0 0 0 6px rgba(183, 93, 74, 0); }
+}
+
+.glow-dot { animation: glow-pulse 2s ease-in-out infinite; }
+
+/* ─── UIverse: gradient fill progress bar ──────────────── */
+@keyframes fill-bar {
+  from { width: 0%; }
+}
+
+.progress-bar-fill { animation: fill-bar 0.9s cubic-bezier(0.4, 0, 0.2, 1) both; }
+
+/* ─── Glass morphism utility ────────────────────────────── */
+.glass {
+  background: rgba(255, 255, 255, 0.55);
+  backdrop-filter: blur(16px) saturate(1.4);
+  -webkit-backdrop-filter: blur(16px) saturate(1.4);
+  border: 1px solid rgba(255, 255, 255, 0.3);
+}
+
+/* ─── Sidebar glass dark ────────────────────────────────── */
+.sidebar-glass {
+  background: linear-gradient(160deg, #172B22 0%, #1a3228 100%);
+  border-right: 1px solid rgba(111, 143, 114, 0.12);
 }

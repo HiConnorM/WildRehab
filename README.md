@@ -1,36 +1,64 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# WildRehab.io — Clickable Prototype
 
-## Getting Started
+A modern operating system for wildlife rescue, rehabilitation, release, and impact
+reporting. **WRMD is a medical database; WildRehab is an operational command center.**
 
-First, run the development server:
+This is the **Phase 0 prototype**: screens only, no backend, no auth, no database.
+All data is static mock data in [`src/lib/data.ts`](src/lib/data.ts), woven around one
+demo story — a baby squirrel rescue that flows from public intake to donor story.
+
+## Run it
 
 ```bash
+npm install
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+# open http://localhost:3000
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+## The demo flow (pitch script)
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+1. **Dashboard** (`/`) — "what needs attention now": urgent intakes, overdue meds,
+   active transports, release candidates, monthly impact.
+2. **Rescue Inbox** (`/inbox`) — public requests as triage cards, sorted by urgency,
+   with AI summaries and one-tap actions.
+3. **Rescue Detail** (`/inbox/rr-1041`) — the baby squirrel case: AI triage summary,
+   finder's own words, condition flags, map, duplicate check, and an AI-suggested SMS
+   reply that requires human approval.
+4. **Convert to Patient** (`/inbox/rr-1041/convert`) — pre-filled admission form with
+   a care-plan template; shows exactly what gets created (feedings, meds, weights,
+   timeline, reportable data). Click **Admit patient** →
+5. **Patient Profile** (`/patients/p-0042`) — sticky header, status chip, and the
+   crucial **Timeline** tab: 9:03 AM request → 10:44 AM admitted → 12:00 PM fed.
+   Tabs for Tasks, Medication (with audit note), Feeding, Weights (trend chart), Photos.
+6. **Care Tasks** (`/tasks`) — due/overdue/completed views; checking a task completes
+   it locally.
+7. **Transport Board** (`/transport`) — dispatch columns: Open → Offered/Accepted →
+   Active → Delivered, with volunteer assignment.
+8. **Mobile preview** (`/mobile`) — the field app in a phone frame: attention counters,
+   a transport offer push (Accept/Decline), and the one-handed task completion sheet
+   (amount → behavior → photo/note → done).
+9. **Impact** (`/impact`) — monthly stats, species breakdown, and donor-safe story
+   cards with a private-note vs. public-story toggle (the fundraising differentiator).
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+## Design system
 
-## Learn More
+- Palette: warm cream `#F8F6F1`, forest `#1F3A2E`, moss `#6F8F72`, sage `#A7BFA3`,
+  amber `#D8A24A`, muted rust `#B75D4A` — defined as Tailwind v4 `@theme` tokens in
+  [`globals.css`](src/app/globals.css).
+- Shared primitives (Card, Chip, UrgencyChip, StatCard, SpeciesTile, MapPlaceholder,
+  AiBadge) in [`src/components/ui.tsx`](src/components/ui.tsx).
+- All AI-generated content is visibly labeled **"AI draft — review before use"** and
+  gated behind approve buttons, matching the AI-safety posture in the build brief.
 
-To learn more about Next.js, take a look at the following resources:
+## What's intentionally fake
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+- Photos are emoji tiles; maps are stylized placeholders (Mapbox later).
+- "Phase 2" sidebar items (Volunteers, Messages, Reports, Settings) are disabled stubs.
+- Buttons like "Approve & send SMS" and "Export CSV" are visual only.
+- Converting any rescue request lands on the demo squirrel patient.
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+## Next (per the build roadmap)
 
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+Phase 1 is the secure foundation: Next.js + Postgres + Drizzle, Clerk auth, org
+tenancy, roles/permissions, audit logs, R2 storage, monitoring — then the public
+rescue form (Phase 2) makes this real.

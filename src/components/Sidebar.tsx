@@ -5,26 +5,24 @@ import { usePathname } from "next/navigation";
 import { motion } from "framer-motion";
 import {
   LayoutDashboard, LifeBuoy, PawPrint, ListChecks,
-  Truck, Leaf, Users, MessageSquare, FileBarChart,
-  Settings, Smartphone, Circle,
+  Truck, Leaf, Users, FileBarChart, Settings,
+  Smartphone, BarChart3, ShieldCheck, Plus, Command,
 } from "lucide-react";
 import { cn } from "@/lib/utils";
 
 const nav = [
-  { href: "/",         label: "Dashboard",    icon: LayoutDashboard },
-  { href: "/inbox",    label: "Rescue Inbox", icon: LifeBuoy,        badge: 3 },
-  { href: "/patients", label: "Patients",     icon: PawPrint },
-  { href: "/tasks",    label: "Tasks",        icon: ListChecks,      badge: 4 },
-  { href: "/transport",label: "Transport",    icon: Truck,           badge: 2 },
-  { href: "/impact",   label: "Impact",       icon: Leaf },
+  { href: "/",            label: "Dashboard",   icon: LayoutDashboard },
+  { href: "/inbox",       label: "Rescue Inbox",icon: LifeBuoy,   badge: 3 },
+  { href: "/patients",    label: "Patients",    icon: PawPrint },
+  { href: "/tasks",       label: "Care Tasks",  icon: ListChecks, badge: 4 },
+  { href: "/transport",   label: "Transport",   icon: Truck,      badge: 2 },
+  { href: "/people",      label: "People",      icon: Users },
+  { href: "/reports",     label: "Reports",     icon: FileBarChart },
+  { href: "/analytics",   label: "Analytics",   icon: BarChart3 },
+  { href: "/impact",      label: "Impact",      icon: Leaf },
+  { href: "/data-health", label: "Data Health", icon: ShieldCheck },
+  { href: "/settings",    label: "Settings",    icon: Settings },
 ] as const;
-
-const soon = [
-  { label: "Volunteers", icon: Users },
-  { label: "Messages",   icon: MessageSquare },
-  { label: "Reports",    icon: FileBarChart },
-  { label: "Settings",   icon: Settings },
-];
 
 export default function Sidebar() {
   const pathname = usePathname();
@@ -32,7 +30,7 @@ export default function Sidebar() {
   return (
     <aside className="sidebar-glass fixed inset-y-0 left-0 z-30 flex w-[220px] flex-col">
       {/* Logo */}
-      <div className="px-4 pt-6 pb-5">
+      <div className="px-4 pt-6 pb-4">
         <Link href="/" className="flex items-center gap-3">
           <div className="flex size-9 shrink-0 items-center justify-center rounded-xl bg-moss/20 ring-1 ring-moss/30">
             <Leaf size={17} className="text-sage" />
@@ -42,6 +40,27 @@ export default function Sidebar() {
             <p className="text-[11px] text-sage/70">Geaux Wild Rehab</p>
           </div>
         </Link>
+
+        {/* Primary action */}
+        <Link
+          href="/admit"
+          className="mt-4 flex w-full items-center justify-center gap-2 rounded-xl bg-moss/25 px-3 py-2.5 text-xs font-semibold text-sage ring-1 ring-moss/30 transition-colors hover:bg-moss/35"
+        >
+          <Plus size={13} strokeWidth={2.5} />
+          Admit Patient
+        </Link>
+      </div>
+
+      {/* ⌘K hint */}
+      <div className="px-4 pb-2">
+        <button
+          id="cmd-k-trigger"
+          className="flex w-full items-center gap-2 rounded-lg border border-white/8 bg-white/5 px-2.5 py-1.5 text-left text-xs text-sage/40 hover:bg-white/8 transition-colors"
+        >
+          <Command size={11} />
+          <span className="flex-1">Quick search</span>
+          <kbd className="rounded bg-white/10 px-1 py-0.5 text-[10px] text-sage/30">⌘K</kbd>
+        </button>
       </div>
 
       {/* Main nav */}
@@ -73,17 +92,6 @@ export default function Sidebar() {
             </Link>
           );
         })}
-
-        {/* Coming soon */}
-        <div className="pt-4 pb-1.5 pl-3 text-[10px] font-semibold tracking-widest text-sage/30 uppercase">
-          Phase 2
-        </div>
-        {soon.map(({ label, icon: Icon }) => (
-          <span key={label} className="flex cursor-not-allowed items-center gap-3 rounded-lg px-3 py-2 text-sm text-sage/25">
-            <Icon size={15} strokeWidth={1.5} />
-            {label}
-          </span>
-        ))}
       </nav>
 
       {/* Footer */}
@@ -102,13 +110,13 @@ export default function Sidebar() {
         <div className="flex items-center gap-2.5 rounded-lg px-2.5 py-2">
           <div className="relative">
             <span className="flex size-8 items-center justify-center rounded-full bg-moss/30 text-xs font-bold text-sage">
-              DR
+              CM
             </span>
             <span className="absolute right-0 bottom-0 size-2.5 rounded-full border-2 border-[#172B22] bg-moss" />
           </div>
           <div className="min-w-0 flex-1 text-xs">
-            <p className="font-medium text-white">Dana Richard</p>
-            <p className="text-sage/50">Licensed Rehabber</p>
+            <p className="font-medium text-white">Connor Morgan</p>
+            <p className="text-sage/50">Owner</p>
           </div>
         </div>
       </div>

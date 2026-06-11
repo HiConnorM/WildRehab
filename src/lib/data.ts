@@ -807,6 +807,828 @@ export const impact = {
 };
 
 // ---------------------------------------------------------------------------
+// People CRM
+// ---------------------------------------------------------------------------
+
+export type PersonRole =
+  | "Finder"
+  | "Rescuer"
+  | "Reporting Party"
+  | "Volunteer"
+  | "Transporter"
+  | "Member"
+  | "Donor"
+  | "Staff"
+  | "Veterinarian";
+
+export interface CommunicationEntry {
+  date: string;
+  channel: "Phone" | "SMS" | "Email" | "In-person";
+  note: string;
+}
+
+export interface Person {
+  id: string;
+  firstName: string;
+  lastName: string;
+  email: string;
+  phone: string;
+  address?: string;
+  city?: string;
+  state?: string;
+  zip?: string;
+  roles: PersonRole[];
+  noSolicitation: boolean;
+  isVolunteer: boolean;
+  isMember: boolean;
+  isDonor: boolean;
+  volunteerHours: number;
+  rescueCount: number;
+  donationTotal: number;
+  donationCount: number;
+  notes?: string;
+  lastContact?: string;
+  communications: CommunicationEntry[];
+  // internal duplicate-detection hint only — never shown externally
+  _dupeSuspect?: string;
+}
+
+export const people: Person[] = [
+  {
+    id: "per-001",
+    firstName: "Sarah",
+    lastName: "Bertrand",
+    email: "sarah.bertrand@example.com",
+    phone: "(985) 555-0142",
+    address: "112 Magnolia Dr",
+    city: "Ponchatoula",
+    state: "LA",
+    zip: "70454",
+    roles: ["Finder", "Reporting Party"],
+    noSolicitation: false,
+    isVolunteer: false,
+    isMember: false,
+    isDonor: false,
+    volunteerHours: 0,
+    rescueCount: 1,
+    donationTotal: 0,
+    donationCount: 0,
+    lastContact: "Jun 10, 2026",
+    communications: [
+      { date: "Jun 10, 9:14 AM", channel: "SMS", note: "Sent safe-hold instructions for squirrel RQ-1041." },
+      { date: "Jun 10, 9:31 AM", channel: "SMS", note: "Transport assigned, ETA 10:40 AM." },
+    ],
+  },
+  {
+    id: "per-002",
+    firstName: "Jess",
+    lastName: "Comeaux",
+    email: "jess.comeaux@example.com",
+    phone: "(985) 555-0210",
+    address: "88 River Oaks Blvd",
+    city: "Hammond",
+    state: "LA",
+    zip: "70401",
+    roles: ["Volunteer", "Transporter"],
+    noSolicitation: false,
+    isVolunteer: true,
+    isMember: true,
+    isDonor: true,
+    volunteerHours: 94,
+    rescueCount: 31,
+    donationTotal: 350,
+    donationCount: 4,
+    lastContact: "Jun 10, 2026",
+    communications: [
+      { date: "Jun 10, 9:31 AM", channel: "SMS", note: "Transport offer sent for RQ-1041." },
+      { date: "Jun 10, 10:02 AM", channel: "SMS", note: "Accepted transport, ETA 10:40 AM." },
+    ],
+  },
+  {
+    id: "per-003",
+    firstName: "Thuy",
+    lastName: "Vu",
+    email: "t.vu@geauxwild.org",
+    phone: "(985) 555-0305",
+    city: "Hammond",
+    state: "LA",
+    zip: "70403",
+    roles: ["Staff", "Volunteer"],
+    noSolicitation: false,
+    isVolunteer: true,
+    isMember: false,
+    isDonor: false,
+    volunteerHours: 210,
+    rescueCount: 0,
+    donationTotal: 0,
+    donationCount: 0,
+    lastContact: "Jun 10, 2026",
+    communications: [],
+  },
+  {
+    id: "per-004",
+    firstName: "Dr. A.",
+    lastName: "Boudreaux",
+    email: "dr.boudreaux@vetclinicla.com",
+    phone: "(985) 555-0401",
+    city: "Hammond",
+    state: "LA",
+    zip: "70401",
+    roles: ["Veterinarian"],
+    noSolicitation: true,
+    isVolunteer: false,
+    isMember: false,
+    isDonor: false,
+    volunteerHours: 0,
+    rescueCount: 0,
+    donationTotal: 0,
+    donationCount: 0,
+    lastContact: "Jun 10, 2026",
+    communications: [],
+    notes: "Available Tue/Thu 10 AM–2 PM. Raptor specialty.",
+  },
+  {
+    id: "per-005",
+    firstName: "Marcus",
+    lastName: "Lee",
+    email: "marcus.lee@example.com",
+    phone: "(985) 555-0177",
+    city: "Hammond",
+    state: "LA",
+    zip: "70401",
+    roles: ["Finder", "Donor"],
+    noSolicitation: false,
+    isVolunteer: false,
+    isMember: false,
+    isDonor: true,
+    volunteerHours: 0,
+    rescueCount: 1,
+    donationTotal: 75,
+    donationCount: 1,
+    lastContact: "Jun 10, 2026",
+    communications: [
+      { date: "Jun 10, 11:00 AM", channel: "SMS", note: "Thanked for RQ-1040 report; hawk admitted." },
+    ],
+  },
+  {
+    id: "per-006",
+    firstName: "Connor",
+    lastName: "Morgan",
+    email: "theconnorm@gmail.com",
+    phone: "(985) 562-6931",
+    address: "42214 Yokum Rd",
+    city: "Ponchatoula",
+    state: "LA",
+    zip: "70454",
+    roles: ["Staff", "Member"],
+    noSolicitation: false,
+    isVolunteer: true,
+    isMember: true,
+    isDonor: true,
+    volunteerHours: 48,
+    rescueCount: 0,
+    donationTotal: 200,
+    donationCount: 3,
+    lastContact: "Jun 11, 2026",
+    communications: [],
+    _dupeSuspect: "per-007",
+  },
+  {
+    id: "per-007",
+    firstName: "C.",
+    lastName: "Morgan",
+    email: "",
+    phone: "(985) 562-6931",
+    city: "Ponchatoula",
+    state: "LA",
+    zip: "70454",
+    roles: ["Donor"],
+    noSolicitation: false,
+    isVolunteer: false,
+    isMember: false,
+    isDonor: true,
+    volunteerHours: 0,
+    rescueCount: 0,
+    donationTotal: 50,
+    donationCount: 1,
+    lastContact: "May 3, 2026",
+    communications: [],
+    _dupeSuspect: "per-006",
+  },
+  {
+    id: "per-008",
+    firstName: "Rita",
+    lastName: "Duplantis",
+    email: "rita.duplantis@example.com",
+    phone: "(985) 555-0522",
+    city: "Covington",
+    state: "LA",
+    zip: "70433",
+    roles: ["Volunteer", "Transporter", "Donor"],
+    noSolicitation: false,
+    isVolunteer: true,
+    isMember: true,
+    isDonor: true,
+    volunteerHours: 67,
+    rescueCount: 19,
+    donationTotal: 125,
+    donationCount: 2,
+    lastContact: "Jun 9, 2026",
+    communications: [
+      { date: "Jun 9, 3:00 PM", channel: "SMS", note: "Completed TR-86, Great Egret delivered." },
+    ],
+  },
+];
+
+// Dedupe candidates: pairs where _dupeSuspect is set
+export const duplicatePairs = people
+  .filter((p) => p._dupeSuspect)
+  .map((p) => ({ a: p.id, b: p._dupeSuspect as string }))
+  .filter((pair, idx, arr) => idx === arr.findIndex((x) => x.a === pair.a));
+
+// ---------------------------------------------------------------------------
+// Reports
+// ---------------------------------------------------------------------------
+
+export type ReportCategory =
+  | "Annual / Agency"
+  | "Overview"
+  | "Disposition"
+  | "Patient Care"
+  | "Location"
+  | "Rescue Inbox"
+  | "People"
+  | "Controlled Substances"
+  | "Impact";
+
+export type ReportFormat = "PDF" | "CSV" | "Agency";
+
+export interface ReportDef {
+  id: string;
+  name: string;
+  description: string;
+  category: ReportCategory;
+  formats: ReportFormat[];
+  lastGenerated?: string;
+  favorite: boolean;
+  schedulable: boolean;
+  agencyDeadline?: string;
+}
+
+export const reports: ReportDef[] = [
+  {
+    id: "r-001",
+    name: "USFWS Wildlife Rehabilitation Annual Report",
+    description: "Required federal annual report for permit holders. Covers all intakes, outcomes, and species.",
+    category: "Annual / Agency",
+    formats: ["PDF", "Agency"],
+    lastGenerated: "Jan 4, 2026",
+    favorite: true,
+    schedulable: true,
+    agencyDeadline: "Jan 31, 2027",
+  },
+  {
+    id: "r-002",
+    name: "USFWS Form 3-202-4 (official)",
+    description: "Official USFWS submission form for migratory bird rehabilitators.",
+    category: "Annual / Agency",
+    formats: ["PDF", "Agency"],
+    lastGenerated: "Jan 4, 2026",
+    favorite: true,
+    schedulable: true,
+    agencyDeadline: "Jan 31, 2027",
+  },
+  {
+    id: "r-003",
+    name: "Louisiana Wildlife Rehabilitation Annual Report",
+    description: "Required annual intake/outcome report for Louisiana-permitted rehab organizations.",
+    category: "Annual / Agency",
+    formats: ["PDF", "Agency"],
+    lastGenerated: "Jan 4, 2026",
+    favorite: true,
+    schedulable: true,
+    agencyDeadline: "Jan 31, 2027",
+  },
+  {
+    id: "r-004",
+    name: "Daily Summary Report",
+    description: "All admissions, tasks completed, and status changes for a given day.",
+    category: "Overview",
+    formats: ["PDF", "CSV"],
+    lastGenerated: "Jun 10, 2026",
+    favorite: false,
+    schedulable: true,
+  },
+  {
+    id: "r-005",
+    name: "Patients Days In Care",
+    description: "List of all patients by current length of stay; flag long-term cases.",
+    category: "Overview",
+    formats: ["PDF", "CSV"],
+    favorite: false,
+    schedulable: false,
+  },
+  {
+    id: "r-006",
+    name: "Admissions Status",
+    description: "Current breakdown of all patients by status (In Care, Released, Transferred, etc.).",
+    category: "Overview",
+    formats: ["PDF", "CSV"],
+    lastGenerated: "Jun 11, 2026",
+    favorite: true,
+    schedulable: true,
+  },
+  {
+    id: "r-007",
+    name: "Patients by Species Per Year",
+    description: "Year-to-date admission counts grouped by species with prior-year comparison.",
+    category: "Overview",
+    formats: ["PDF", "CSV"],
+    lastGenerated: "Jun 1, 2026",
+    favorite: false,
+    schedulable: false,
+  },
+  {
+    id: "r-008",
+    name: "Patients by Location Found",
+    description: "Geographic breakdown of intake origin — useful for hotspot identification.",
+    category: "Overview",
+    formats: ["PDF", "CSV"],
+    favorite: false,
+    schedulable: false,
+  },
+  {
+    id: "r-009",
+    name: "Dates of First Babies by Year",
+    description: "Historical first intake date for orphaned juvenile species each year.",
+    category: "Overview",
+    formats: ["PDF", "CSV"],
+    favorite: false,
+    schedulable: false,
+  },
+  {
+    id: "r-010",
+    name: "Dispositions by Species",
+    description: "Outcome breakdown (released, transferred, died, euthanized, DOA) per species.",
+    category: "Disposition",
+    formats: ["PDF", "CSV"],
+    lastGenerated: "Jun 1, 2026",
+    favorite: false,
+    schedulable: false,
+  },
+  {
+    id: "r-011",
+    name: "Dispositions by Date",
+    description: "All outcomes sorted by disposition date; includes location released.",
+    category: "Disposition",
+    formats: ["PDF", "CSV"],
+    favorite: false,
+    schedulable: false,
+  },
+  {
+    id: "r-012",
+    name: "Release Types by Species",
+    description: "Hard release vs. soft release vs. transferred to another facility.",
+    category: "Disposition",
+    formats: ["PDF", "CSV"],
+    favorite: false,
+    schedulable: false,
+  },
+  {
+    id: "r-013",
+    name: "Transfer Types by Species",
+    description: "Where patients were transferred — other rehab centers, zoos, education facilities.",
+    category: "Disposition",
+    formats: ["PDF", "CSV"],
+    favorite: false,
+    schedulable: false,
+  },
+  {
+    id: "r-014",
+    name: "Prescriptions Due by Patient",
+    description: "All active medication orders, grouped by patient, sorted by next due time.",
+    category: "Patient Care",
+    formats: ["PDF"],
+    lastGenerated: "Jun 11, 2026",
+    favorite: true,
+    schedulable: true,
+  },
+  {
+    id: "r-015",
+    name: "Prescriptions Due by Location",
+    description: "Active medication orders grouped by enclosure/room — useful for room rounds.",
+    category: "Patient Care",
+    formats: ["PDF"],
+    favorite: false,
+    schedulable: true,
+  },
+  {
+    id: "r-016",
+    name: "Patients With Alerts",
+    description: "All patients with active clinical alerts (behavioral, medical, zoonotic risk).",
+    category: "Patient Care",
+    formats: ["PDF"],
+    favorite: false,
+    schedulable: false,
+  },
+  {
+    id: "r-017",
+    name: "Controlled Substance Log",
+    description: "DEA-compliant log of all controlled substance administrations.",
+    category: "Controlled Substances",
+    formats: ["PDF"],
+    lastGenerated: "Jun 10, 2026",
+    favorite: false,
+    schedulable: true,
+  },
+  {
+    id: "r-018",
+    name: "Controlled Substance Log by Drug",
+    description: "Same as above, filtered per drug — for reconciliation.",
+    category: "Controlled Substances",
+    formats: ["PDF"],
+    favorite: false,
+    schedulable: false,
+  },
+  {
+    id: "r-019",
+    name: "Pending Patients by Location",
+    description: "Current occupancy by enclosure/room — for capacity planning.",
+    category: "Location",
+    formats: ["PDF", "CSV"],
+    favorite: false,
+    schedulable: false,
+  },
+  {
+    id: "r-020",
+    name: "Deceased Patients by Location",
+    description: "Deaths grouped by enclosure — flag high-mortality areas.",
+    category: "Location",
+    formats: ["PDF", "CSV"],
+    favorite: false,
+    schedulable: false,
+  },
+  {
+    id: "r-021",
+    name: "Homecare Hours by Caregiver",
+    description: "Volunteer hours for patients in homecare, sortable by caregiver.",
+    category: "Location",
+    formats: ["PDF", "CSV"],
+    favorite: false,
+    schedulable: false,
+  },
+  {
+    id: "r-022",
+    name: "Patients Sent to Homecare",
+    description: "All patients currently or previously in homecare placement.",
+    category: "Location",
+    formats: ["PDF", "CSV"],
+    favorite: false,
+    schedulable: false,
+  },
+  {
+    id: "r-023",
+    name: "Rescue Inbox Incidents",
+    description: "All public rescue requests with status, species, priority, and resolution.",
+    category: "Rescue Inbox",
+    formats: ["PDF", "CSV"],
+    lastGenerated: "Jun 10, 2026",
+    favorite: false,
+    schedulable: false,
+  },
+  {
+    id: "r-024",
+    name: "All People",
+    description: "Full contact export of all people in the database.",
+    category: "People",
+    formats: ["CSV"],
+    favorite: false,
+    schedulable: false,
+  },
+  {
+    id: "r-025",
+    name: "Rescuers",
+    description: "All people with a Finder or Rescuer role; includes rescue count.",
+    category: "People",
+    formats: ["CSV"],
+    favorite: false,
+    schedulable: false,
+  },
+  {
+    id: "r-026",
+    name: "Volunteers",
+    description: "Active volunteers with hours logged this year.",
+    category: "People",
+    formats: ["PDF", "CSV"],
+    favorite: false,
+    schedulable: false,
+  },
+  {
+    id: "r-027",
+    name: "Members",
+    description: "All current and lapsed members.",
+    category: "People",
+    formats: ["CSV"],
+    favorite: false,
+    schedulable: false,
+  },
+  {
+    id: "r-028",
+    name: "Donors",
+    description: "All donors with total giving and last gift date.",
+    category: "People",
+    formats: ["CSV"],
+    favorite: false,
+    schedulable: false,
+  },
+  {
+    id: "r-029",
+    name: "Rescuers Who Have Not Donated",
+    description: "Conversion opportunity: finders/rescuers with no donation on record.",
+    category: "People",
+    formats: ["CSV"],
+    favorite: false,
+    schedulable: false,
+  },
+  {
+    id: "r-030",
+    name: "Monthly Impact Report",
+    description: "Donor-facing monthly summary: species helped, release rate, stories, care value.",
+    category: "Impact",
+    formats: ["PDF"],
+    lastGenerated: "Jun 1, 2026",
+    favorite: true,
+    schedulable: true,
+  },
+];
+
+// ---------------------------------------------------------------------------
+// Analytics
+// ---------------------------------------------------------------------------
+
+export const analytics = {
+  dateRange: "Jan 1 – Jun 11, 2026",
+  admissionsOverTime: [
+    { month: "Jan", count: 14 },
+    { month: "Feb", count: 11 },
+    { month: "Mar", count: 19 },
+    { month: "Apr", count: 31 },
+    { month: "May", count: 38 },
+    { month: "Jun", count: 13 },
+  ],
+  speciesAdmitted: [
+    { species: "Eastern Gray Squirrel", count: 34 },
+    { species: "Virginia Opossum", count: 27 },
+    { species: "Songbirds (mixed)", count: 22 },
+    { species: "Raptors (mixed)", count: 14 },
+    { species: "Turtles & reptiles", count: 11 },
+    { species: "Waterbirds", count: 9 },
+    { species: "Eastern Cottontail", count: 9 },
+  ],
+  outcomes: {
+    released: 38,
+    transferred: 4,
+    died: 7,
+    euthanized: 3,
+    doa: 2,
+    pending: 72,
+  },
+  survivalRates: {
+    first24h: 88,
+    after24h: 94,
+  },
+  totalAdmitted: 126,
+  inCare: 24,
+  releaseRate: 68,
+  medianDaysInCare: 12,
+  topFoundLocations: [
+    { city: "Hammond, LA", count: 29 },
+    { city: "Ponchatoula, LA", count: 22 },
+    { city: "Mandeville, LA", count: 18 },
+    { city: "Covington, LA", count: 14 },
+    { city: "Slidell, LA", count: 11 },
+    { city: "Baton Rouge, LA", count: 9 },
+    { city: "Madisonville, LA", count: 7 },
+    { city: "Other", count: 16 },
+  ],
+  careLoadByRoom: [
+    { room: "Nursery",       capacity: 12, occupied: 9 },
+    { room: "ICU",           capacity: 4,  occupied: 2 },
+    { room: "Reptile Room",  capacity: 8,  occupied: 3 },
+    { room: "Raptor Room",   capacity: 6,  occupied: 4 },
+    { room: "Flight Pen 1",  capacity: 2,  occupied: 1 },
+    { room: "Flight Pen 2",  capacity: 2,  occupied: 0 },
+    { room: "Quarantine",    capacity: 4,  occupied: 1 },
+  ],
+  volunteerHoursByMonth: [
+    { month: "Jan", hours: 58 },
+    { month: "Feb", hours: 44 },
+    { month: "Mar", hours: 61 },
+    { month: "Apr", hours: 89 },
+    { month: "May", hours: 102 },
+    { month: "Jun", hours: 58 },
+  ],
+  inboxVolumeByMonth: [
+    { month: "Jan", count: 17 },
+    { month: "Feb", count: 14 },
+    { month: "Mar", count: 24 },
+    { month: "Apr", count: 38 },
+    { month: "May", count: 44 },
+    { month: "Jun", count: 16 },
+  ],
+};
+
+// ---------------------------------------------------------------------------
+// Data Health
+// ---------------------------------------------------------------------------
+
+export type IssueSeverity = "critical" | "warning" | "info";
+
+export interface DataIssue {
+  id: string;
+  title: string;
+  description: string;
+  severity: IssueSeverity;
+  count: number;
+  affectedRefs: string[];
+  fixRoute?: string;
+}
+
+export const dataHealth = {
+  score: 86,
+  totalIssues: 12,
+  preReportWarning: "12 records need attention before your annual report is complete.",
+  issues: [
+    {
+      id: "dh-001",
+      title: "Duplicate people found",
+      description: "2 records share the same phone number. Merge to keep reporting clean.",
+      severity: "critical" as IssueSeverity,
+      count: 1,
+      affectedRefs: ["Connor Morgan", "C. Morgan"],
+      fixRoute: "/people",
+    },
+    {
+      id: "dh-002",
+      title: "Unrecognized species",
+      description: "These species names don't match the curated taxonomy and may skew reports.",
+      severity: "critical" as IssueSeverity,
+      count: 3,
+      affectedRefs: ["2026-0033: 'Gray squirrel'", "2026-0031: 'Hawk (unknown)'", "2026-0027: 'Sea bird'"],
+      fixRoute: "/settings",
+    },
+    {
+      id: "dh-003",
+      title: "Patients missing outcome",
+      description: "These patients were discharged but have no disposition recorded.",
+      severity: "warning" as IssueSeverity,
+      count: 3,
+      affectedRefs: ["2026-0030", "2026-0024", "2026-0019"],
+    },
+    {
+      id: "dh-004",
+      title: "Patients missing found location",
+      description: "Required for state annual report and hotspot mapping.",
+      severity: "warning" as IssueSeverity,
+      count: 2,
+      affectedRefs: ["2026-0036", "2026-0022"],
+    },
+    {
+      id: "dh-005",
+      title: "Medication orders missing end date",
+      description: "Open-ended prescriptions will not appear correctly in controlled substance logs.",
+      severity: "warning" as IssueSeverity,
+      count: 1,
+      affectedRefs: ["2026-0041: Meloxicam order"],
+    },
+    {
+      id: "dh-006",
+      title: "Unassigned enclosures",
+      description: "Patients with no enclosure set won't appear in location-based reports.",
+      severity: "info" as IssueSeverity,
+      count: 2,
+      affectedRefs: ["2026-0039", "2026-0034"],
+    },
+  ] satisfies DataIssue[],
+};
+
+// ---------------------------------------------------------------------------
+// Patient segments
+// ---------------------------------------------------------------------------
+
+export interface PatientSegment {
+  id: string;
+  name: string;
+  description: string;
+  count: number;
+  // filter criteria expressed as human-readable tags — no server query needed
+  filters: { label: string; value: string }[];
+}
+
+export const segments: PatientSegment[] = [
+  {
+    id: "seg-001",
+    name: "In Care",
+    description: "All patients currently admitted and receiving care.",
+    count: 24,
+    filters: [{ label: "Status", value: "In Care" }],
+  },
+  {
+    id: "seg-002",
+    name: "Released This Month",
+    description: "Patients released between Jun 1 and today.",
+    count: 6,
+    filters: [{ label: "Status", value: "Released" }, { label: "Date", value: "Jun 2026" }],
+  },
+  {
+    id: "seg-003",
+    name: "Baby Season",
+    description: "Orphaned juveniles admitted this year.",
+    count: 41,
+    filters: [{ label: "Age class", value: "Juvenile" }, { label: "Reason", value: "Orphaned" }],
+  },
+  {
+    id: "seg-004",
+    name: "Cat Attacks",
+    description: "All cat-attack presentations — track antibiotic compliance.",
+    count: 23,
+    filters: [{ label: "Intake reason", value: "Cat attack" }],
+  },
+  {
+    id: "seg-005",
+    name: "Missing Outcome",
+    description: "Discharged patients with no disposition recorded.",
+    count: 3,
+    filters: [{ label: "Outcome", value: "Missing" }],
+  },
+  {
+    id: "seg-006",
+    name: "Release Candidates",
+    description: "Patients marked Release Candidate or Pre-release.",
+    count: 2,
+    filters: [{ label: "Status", value: "Release Candidate" }],
+  },
+];
+
+// ---------------------------------------------------------------------------
+// Org settings (static mock — real values would come from the org's DB row)
+// ---------------------------------------------------------------------------
+
+export interface TeamMember {
+  id: string;
+  name: string;
+  email: string;
+  role: "Owner" | "Admin" | "Staff" | "Volunteer" | "Vet";
+  lastActive: string;
+}
+
+export interface OrgSettings {
+  name: string;
+  address: string;
+  city: string;
+  state: string;
+  zip: string;
+  phone: string;
+  email: string;
+  website: string;
+  federalPermit: string;
+  statePermit: string;
+  timezone: string;
+  language: string;
+  team: TeamMember[];
+  veterinarians: { name: string; clinic: string; phone: string; specialties: string[] }[];
+}
+
+export const orgSettings: OrgSettings = {
+  name: "Geaux Wild Rehab",
+  address: "42214 Yokum Rd",
+  city: "Ponchatoula",
+  state: "LA",
+  zip: "70454",
+  phone: "(985) 562-6931",
+  email: "theconnorm@gmail.com",
+  website: "geauxwildrehab.org",
+  federalPermit: "LA-MIGRATORY-2024-0117",
+  statePermit: "LA-LDWF-R-4892",
+  timezone: "America/Chicago",
+  language: "en",
+  team: [
+    { id: "tm-001", name: "Connor Morgan",   email: "theconnorm@gmail.com",      role: "Owner",     lastActive: "Jun 11, 2026" },
+    { id: "tm-002", name: "Thuy Vu",         email: "t.vu@geauxwild.org",        role: "Staff",     lastActive: "Jun 11, 2026" },
+    { id: "tm-003", name: "Jess Comeaux",    email: "jess.comeaux@example.com",  role: "Volunteer", lastActive: "Jun 10, 2026" },
+    { id: "tm-004", name: "Rita Duplantis",  email: "rita.duplantis@example.com",role: "Volunteer", lastActive: "Jun 9, 2026" },
+  ],
+  veterinarians: [
+    {
+      name: "Dr. A. Boudreaux",
+      clinic: "Hammond Veterinary Clinic",
+      phone: "(985) 555-0401",
+      specialties: ["Raptors", "Small mammals", "Reptiles"],
+    },
+  ],
+};
+
+// ---------------------------------------------------------------------------
 // Helpers
 // ---------------------------------------------------------------------------
 
@@ -820,4 +1642,20 @@ export function getPatient(id: string) {
 
 export function tasksForPatient(patientId: string) {
   return careTasks.filter((t) => t.patientId === patientId);
+}
+
+export function getPerson(id: string) {
+  return people.find((p) => p.id === id);
+}
+
+export function getReport(id: string) {
+  return reports.find((r) => r.id === id);
+}
+
+export function reportsByCategory(category: ReportCategory) {
+  return reports.filter((r) => r.category === category);
+}
+
+export function favoriteReports() {
+  return reports.filter((r) => r.favorite);
 }
